@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: #f7f3ec;
+    --surface: #efe8dd;
+    --paper: #ffffff;
+    --ink: #16241f;
+    --ink-muted: #4e5e57;
+    --dog: #c86135;
+    --cat: #3b6655;
+    --bird: #1f6b88;
+    --gold: #c9973b;
+    --emergency: #b43b2e;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--canvas);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dog);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural grain texture (no heavy filters) */
+.bg-grain {
+  background-image: radial-gradient(rgba(22, 36, 31, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #efe8dd;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 36, 31, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 36, 31, 0.45);
+}
+
+/* Passport flip card 3D helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print passport cleanly */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  .printable-area {
+    position: fixed;
+    inset: 24px;
+    background: white;
+  }
+}
